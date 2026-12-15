@@ -33,7 +33,7 @@ body:
     attributes:
       label: Loader version
       description: What version of Fabric API or NeoForge are you using?
-      placeholder: ex. 0.161.0+26.3 (Fabric API), 26.3.0.31-beta (NeoForge)
+      placeholder: ex. 0.155.5+26.1.2 (Fabric API), 26.1.2.130 (NeoForge)
     validations:
       required: false
   - type: textarea
