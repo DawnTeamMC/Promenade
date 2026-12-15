@@ -1,5 +1,6 @@
 package fr.hugman.promenade.block;
 
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -32,6 +33,9 @@ public abstract class AbstractFacingPlantPartBlock extends DirectionalBlock {
         this.outlineShapes = outlineShapes;
         this.tickWater = tickWater;
     }
+
+    @Override
+    protected abstract MapCodec<? extends AbstractFacingPlantPartBlock> codec();
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {

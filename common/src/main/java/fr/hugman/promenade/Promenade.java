@@ -21,7 +21,6 @@ import fr.hugman.promenade.world.PromenadeGameRules;
 import fr.hugman.promenade.world.gen.feature.PromenadeFeatures;
 import fr.hugman.promenade.world.gen.feature.PromenadePlacedFeatures;
 import fr.hugman.promenade.world.gen.placement_modifier.PromenadePlacementModifierTypes;
-import fr.hugman.promenade.world.gen.stateprovider.PromenadeBlockStateProviderTypes;
 import fr.hugman.promenade.world.gen.tree.foliage.PromenadeFoliagePlacerTypes;
 import fr.hugman.promenade.world.gen.tree.trunk.PromenadeTrunkPlacerTypes;
 import net.minecraft.resources.Identifier;
@@ -57,7 +56,6 @@ public class Promenade {
         Reflection.initialize(PromenadeTrackedData.class);
         Reflection.initialize(PromenadeEntityTypes.class);
 
-        Reflection.initialize(PromenadeBlockStateProviderTypes.class);
         Reflection.initialize(PromenadeTrunkPlacerTypes.class);
         Reflection.initialize(PromenadeFoliagePlacerTypes.class);
         Reflection.initialize(PromenadeFeatures.class);

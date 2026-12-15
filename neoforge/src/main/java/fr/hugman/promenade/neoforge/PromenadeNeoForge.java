@@ -7,7 +7,7 @@ import net.minecraft.core.Registry;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
-import net.neoforged.neoforge.registries.NewDatapackRegistryEvent;
+import net.neoforged.neoforge.registries.DataPackRegistryEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
 
 @Mod(Promenade.MOD_ID)
@@ -17,7 +17,7 @@ public class PromenadeNeoForge {
     public PromenadeNeoForge(IEventBus modBus) {
         ((NeoForgePromenadePlatform) PromenadePlatform.INSTANCE).subscribe(modBus);
 
-        modBus.addListener(NewDatapackRegistryEvent.class, event -> PromenadeRegistries.register(event::worldRegistry));
+        modBus.addListener(DataPackRegistryEvent.NewRegistry.class, event -> PromenadeRegistries.register(event::dataPackRegistry));
         modBus.addListener(RegisterEvent.class, PromenadeNeoForge::register);
     }
 

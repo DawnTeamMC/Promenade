@@ -75,10 +75,10 @@ public class PromenadeEntityTypes {
         var platform = PromenadePlatform.INSTANCE;
         var duckWeight = PromenadeConfig.get().animals().ducksWeight();
         if (duckWeight > 0) {
-            Predicate<Holder<Biome>> hasFarmAnimals = PromenadeBiomeSelectors.spawns(EntityTypes.COW)
-                    .and(PromenadeBiomeSelectors.spawns(EntityTypes.SHEEP))
-                    .and(PromenadeBiomeSelectors.spawns(EntityTypes.CHICKEN))
-                    .and(PromenadeBiomeSelectors.spawns(EntityTypes.PIG));
+            Predicate<Holder<Biome>> hasFarmAnimals = PromenadeBiomeSelectors.spawns(EntityType.COW)
+                    .and(PromenadeBiomeSelectors.spawns(EntityType.SHEEP))
+                    .and(PromenadeBiomeSelectors.spawns(EntityType.CHICKEN))
+                    .and(PromenadeBiomeSelectors.spawns(EntityType.PIG));
             platform.addSpawn(hasFarmAnimals, MobCategory.CREATURE, PromenadeEntityTypes.DUCK, duckWeight, 4, 4);
         }
 
@@ -89,7 +89,7 @@ public class PromenadeEntityTypes {
 
         var lushCreeperWeight = PromenadeConfig.get().monsters().lushCreepersWeight();
         if (lushCreeperWeight > 0) {
-            platform.addSpawn(PromenadeBiomeSelectors.spawns(EntityTypes.CREEPER).and(PromenadeBiomeSelectors.is(Biomes.LUSH_CAVES).negate()), MobCategory.MONSTER, LUSH_CREEPER, lushCreeperWeight, 2, 3);
+            platform.addSpawn(PromenadeBiomeSelectors.spawns(EntityType.CREEPER).and(PromenadeBiomeSelectors.is(Biomes.LUSH_CAVES).negate()), MobCategory.MONSTER, LUSH_CREEPER, lushCreeperWeight, 2, 3);
             platform.addSpawn(PromenadeBiomeSelectors.is(Biomes.LUSH_CAVES), MobCategory.MONSTER, LUSH_CREEPER, lushCreeperWeight * 4, 2, 4);
         }
 

@@ -1,7 +1,6 @@
 package fr.hugman.promenade.references;
 
 import fr.hugman.promenade.Promenade;
-import net.minecraft.references.BlockItemId;
 
 public class PromenadeBlockItemIds {
     public static final BlockItemId ASPHALT = createKey("asphalt");

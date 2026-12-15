@@ -84,7 +84,7 @@ public class PromenadeConfigScreen extends OptionsSubScreen {
         // Saves our config instead of the vanilla options
         PromenadeConfig.save(this.toConfig());
         if (PromenadeConfig.requiresRestart()) {
-            SystemToast.addOrUpdate(this.minecraft.gui.toastManager(), SystemToast.SystemToastId.PERIODIC_NOTIFICATION,
+            SystemToast.addOrUpdate(this.minecraft.getToastManager(), SystemToast.SystemToastId.PERIODIC_NOTIFICATION,
                     TITLE, Component.translatable(KEY + ".restart_required"));
         }
     }
@@ -110,7 +110,7 @@ public class PromenadeConfigScreen extends OptionsSubScreen {
                 (caption, weight) -> weight == 0 ? Options.genericValueLabel(caption, CommonComponents.OPTION_OFF) : Options.genericValueLabel(caption, weight),
                 new OptionInstance.IntRange(0, Math.max(MAX_WEIGHT, initialValue)),
                 initialValue,
-                OptionInstance.NO_ACTION
+                _ -> {}
         );
     }
 
